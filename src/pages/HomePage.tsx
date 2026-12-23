@@ -167,9 +167,6 @@ export function HomePage() {
                 <DoctorCard key={doctor.id} doctor={doctor} variant="compact" />
               ))}
             </div>
-            <p className="mt-5 text-[11px] text-[#565F5F]">
-              Monogram placeholders shown until verified studio portraits of each specialist are supplied in central clinic configuration.
-            </p>
           </ScrollReveal>
         </div>
       </section>

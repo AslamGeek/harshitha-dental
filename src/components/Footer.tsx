@@ -17,9 +17,22 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link
               to="/"
-              className="font-display text-xl font-semibold tracking-[-0.02em] text-white inline-block"
+              className="inline-block"
+              aria-label={`${CLINIC_CONFIG.brand.fullLegalName} – Home`}
             >
-              {CLINIC_CONFIG.brand.fullLegalName}
+              {CLINIC_CONFIG.brand.logoUrl ? (
+                <span className="inline-flex items-center bg-white rounded-md px-3 py-2">
+                  <img
+                    src={CLINIC_CONFIG.brand.logoUrl}
+                    alt={CLINIC_CONFIG.brand.logoAlt}
+                    className="h-10 w-auto object-contain"
+                  />
+                </span>
+              ) : (
+                <span className="font-display text-xl font-semibold tracking-[-0.02em] text-white">
+                  {CLINIC_CONFIG.brand.fullLegalName}
+                </span>
+              )}
             </Link>
             <p className="mt-4 text-sm leading-[1.65] text-white/75 max-w-sm">
               {CLINIC_CONFIG.brand.shortDescription}

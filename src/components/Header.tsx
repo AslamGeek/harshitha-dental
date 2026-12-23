@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { label: 'About', to: '/about' },
   { label: 'Doctors', to: '/doctors' },
   { label: 'Treatments', to: '/treatments' },
-  { label: 'Locations', to: '/locations' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -33,13 +32,23 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-[#F5F4EF]/95 backdrop-blur-sm border-b border-[#DCDAD0]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-14 md:h-[72px] flex items-center justify-between gap-8">
-        {/* Zone 1: Single text wordmark */}
+        {/* Zone 1: Clinic logo */}
         <Link
           to="/"
-          className="font-display text-[17px] md:text-[19px] font-semibold tracking-[-0.02em] text-[#123F47] whitespace-nowrap shrink-0"
+          className="inline-flex items-center whitespace-nowrap shrink-0"
           aria-label={`${CLINIC_CONFIG.brand.fullLegalName} – Home`}
         >
-          {CLINIC_CONFIG.brand.name}
+          {CLINIC_CONFIG.brand.logoUrl ? (
+            <img
+              src={CLINIC_CONFIG.brand.logoUrl}
+              alt={CLINIC_CONFIG.brand.logoAlt}
+              className="h-9 md:h-11 w-auto object-contain mix-blend-multiply"
+            />
+          ) : (
+            <span className="font-display text-[17px] md:text-[19px] font-semibold tracking-[-0.02em] text-[#123F47]">
+              {CLINIC_CONFIG.brand.name}
+            </span>
+          )}
         </Link>
 
         {/* Zone 2: Concise single-line desktop nav */}

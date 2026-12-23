@@ -90,6 +90,8 @@ export interface ClinicConfig {
     domain: string;
     tagline: string;
     shortDescription: string;
+    logoUrl: string | null;
+    logoAlt: string;
     heroImageUrl: string;
     heroImageAlt: string;
     heroImageNotice: string;
@@ -139,6 +141,8 @@ export const CLINIC_CONFIG: ClinicConfig = {
     tagline: 'Multispeciality Dental Care',
     shortDescription:
       'Multispeciality dental care across Proddatur and Yerraguntla, bringing together four focused clinicians for restorative, orthodontic, cosmetic, gum, and preventive treatments.',
+    logoUrl: '/assets/aistudio/website-logo_b28965b1.webp',
+    logoAlt: 'Harshitha Dental Clinic – Oral Health for All',
     heroImageUrl: '/src/assets/images/hero_clinic_interior_1798018573374.jpg',
     heroImageAlt:
       'Calm sunlit modern dental consultation suite with warm off-white plaster walls, deep teal seating, and minimalist treatment unit (representative imagery)',
@@ -270,8 +274,8 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'tooth-extractions',
         'teeth-cleaning',
       ],
-      photoUrl: null,
-      photoAlt: 'Portrait placeholder for Dr. N. Kiran Kumar Reddy, Chief Dental Surgeon',
+      photoUrl: '/assets/aistudio/Dr-N._Kiran_Kumar_Reddy_09436fe0.webp',
+      photoAlt: 'Dr. N. Kiran Kumar Reddy, Chief Dental Surgeon at Harshitha Dental Clinic',
     },
     {
       id: 'dr-c-nikhila',
@@ -289,8 +293,8 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'Conservative Cosmetic Planning',
       ],
       treatmentSlugs: ['cosmetic-dentistry', 'teeth-whitening', 'dental-fillings'],
-      photoUrl: null,
-      photoAlt: 'Portrait placeholder for Dr. C. Nikhila, Cosmetic Dental Surgeon',
+      photoUrl: '/assets/aistudio/Dr-C.Nikhila_418145f2.webp',
+      photoAlt: 'Dr. C. Nikhila, Cosmetic Dental Surgeon at Harshitha Dental Clinic',
     },
     {
       id: 'dr-s-benazeer-begum',
@@ -308,8 +312,8 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'Soft-Tissue Care',
       ],
       treatmentSlugs: ['dental-implants', 'gum-treatment', 'teeth-cleaning'],
-      photoUrl: null,
-      photoAlt: 'Portrait placeholder for Dr. S. Benazeer Begum, Periodontist and Implantologist',
+      photoUrl: '/assets/aistudio/Dr-S.Benazeer-Begum_3387ac8b.webp',
+      photoAlt: 'Dr. S. Benazeer Begum, Periodontist and Implantologist at Harshitha Dental Clinic',
     },
     {
       id: 'dr-tejashwani',
@@ -327,8 +331,8 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'Bite Alignment Guidance',
       ],
       treatmentSlugs: ['braces-and-orthodontics'],
-      photoUrl: null,
-      photoAlt: 'Portrait placeholder for Dr. Tejashwani, M.D.S. Orthodontist',
+      photoUrl: '/assets/aistudio/Dr.-Tejashwani_1d23380e.webp',
+      photoAlt: 'Dr. Tejashwani, M.D.S. Orthodontist at Harshitha Dental Clinic',
     },
   ],
   treatments: [
@@ -744,10 +748,10 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Cleaning removes external deposits and minor surface stains. If you wish to brighten intrinsic tooth shade further, ask about professional whitening options.',
         },
       ],
-      imageUrl: null,
-      imageAlt: 'Teeth Cleaning preventive care card',
-      imageCaption: null,
-      svgMotif: 'cleaning',
+      imageUrl: '/src/assets/images/treatment_teeth_cleaning_1798022079171.jpg',
+      imageAlt: 'Ultrasonic dental scaler tip, prophylaxis brush, and ceramic rinse dish on pale limestone',
+      imageCaption: 'Representative preventive care imagery',
+      svgMotif: null,
       seoTitle: 'Teeth Cleaning & Scaling – Harshitha Dental Clinic',
       seoDescription:
         'Routine professional teeth cleaning and scaling to remove plaque and support gum health at Harshitha Dental Clinic.',
@@ -809,10 +813,10 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Composite fillings harden before you leave the chair. If local anaesthesia was used, wait until numbness wears off completely before chewing to avoid biting your cheek.',
         },
       ],
-      imageUrl: null,
-      imageAlt: 'Dental Fillings restorative care card',
-      imageCaption: null,
-      svgMotif: 'fillings',
+      imageUrl: '/src/assets/images/treatment_dental_fillings_1798022079044.jpg',
+      imageAlt: 'Tooth-coloured composite dental resin syringes, sculpting instruments, and ceramic crown on travertine',
+      imageCaption: 'Representative restorative care imagery',
+      svgMotif: null,
       seoTitle: 'Dental Fillings – Harshitha Dental Clinic',
       seoDescription:
         'Natural-looking tooth-coloured dental fillings to repair decay and restore chewing comfort at Harshitha Dental Clinic.',
@@ -872,10 +876,10 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Brief sensitivity to cold can occur for some patients and generally settles shortly after treatment. Your clinician adjusts timing and aftercare accordingly.',
         },
       ],
-      imageUrl: null,
-      imageAlt: 'Teeth Whitening cosmetic care card',
-      imageCaption: null,
-      svgMotif: 'whitening',
+      imageUrl: '/src/assets/images/treatment_teeth_whitening_1798022079996.jpg',
+      imageAlt: 'Pearlescent dental shade samples beside frosted whitening applicator on alabaster marble',
+      imageCaption: 'Representative teeth whitening imagery',
+      svgMotif: null,
       seoTitle: 'Teeth Whitening – Harshitha Dental Clinic',
       seoDescription:
         'Safe, dentist-guided teeth whitening consultations at Harshitha Dental Clinic, Proddatur.',
@@ -936,10 +940,10 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'For wisdom teeth, replacement is not needed. For other missing teeth, your dentist can discuss implants, bridges, or partial dentures once healed.',
         },
       ],
-      imageUrl: null,
-      imageAlt: 'Tooth Extractions clinical care card',
-      imageCaption: null,
-      svgMotif: 'extractions',
+      imageUrl: '/src/assets/images/treatment_tooth_extractions_1798022080303.jpg',
+      imageAlt: 'Sterile brushed stainless steel oral surgery forceps and elevators on cream linen clinical tray',
+      imageCaption: 'Representative clinical instrument imagery',
+      svgMotif: null,
       seoTitle: 'Tooth Extractions – Harshitha Dental Clinic',
       seoDescription:
         'Comfort-focused tooth extraction and wisdom tooth consultations at Harshitha Dental Clinic, Proddatur.',

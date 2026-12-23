@@ -20,7 +20,7 @@ export function DoctorsPage() {
             headingLevel="h1"
             kicker="Clinical Team"
             title="Four Focused Dental Specialists"
-            description="Our clinicians work collaboratively across general dental surgery, cosmetic care, periodontics and implantology, and orthodontics. Additional verified academic credentials and portraits can be added directly in clinic configuration."
+            description="Our clinicians work collaboratively across general dental surgery, cosmetic care, periodontics and implantology, and orthodontics."
           />
         </div>
       </section>

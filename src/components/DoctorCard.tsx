@@ -17,7 +17,13 @@ export function DoctorCard({ doctor, variant = 'compact' }: DoctorCardProps) {
   if (variant === 'detailed') {
     return (
       <article className="bg-white border border-[#DCDAD0] rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
-        <div className="md:col-span-4 bg-[#123F47] text-white min-h-[260px] md:min-h-full relative overflow-hidden">
+        <div
+          className={`md:col-span-4 relative overflow-hidden ${
+            doctor.photoUrl && !imgFailed
+              ? 'bg-white border-b md:border-b-0 md:border-r border-[#ECEAE2] aspect-[4/5] md:aspect-auto md:min-h-[340px]'
+              : 'bg-[#123F47] text-white min-h-[260px] md:min-h-full'
+          }`}
+        >
           {doctor.photoUrl && !imgFailed ? (
             <img
               src={doctor.photoUrl}
@@ -25,7 +31,7 @@ export function DoctorCard({ doctor, variant = 'compact' }: DoctorCardProps) {
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           ) : (
             <div className="w-full h-full p-8 flex flex-col justify-between bg-[#123F47]">
@@ -105,7 +111,13 @@ export function DoctorCard({ doctor, variant = 'compact' }: DoctorCardProps) {
 
   return (
     <article className="bg-white border border-[#DCDAD0] rounded-lg overflow-hidden flex flex-col transition-colors hover:border-[#74B7A9]">
-      <div className="aspect-[4/3] bg-[#123F47] relative overflow-hidden">
+      <div
+        className={`aspect-[4/5] relative overflow-hidden ${
+          doctor.photoUrl && !imgFailed
+            ? 'bg-white border-b border-[#ECEAE2]'
+            : 'bg-[#123F47]'
+        }`}
+      >
         {doctor.photoUrl && !imgFailed ? (
           <img
             src={doctor.photoUrl}
