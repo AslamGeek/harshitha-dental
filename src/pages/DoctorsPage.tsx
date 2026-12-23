@@ -13,7 +13,7 @@ export function DoctorsPage() {
         description="Meet Dr. N. Kiran Kumar Reddy, Dr. C. Nikhila, Dr. S. Benazeer Begum, and Dr. Tejashwani at Harshitha Dental Clinic."
       />
 
-      <section className="pt-10 pb-12 md:pt-14 md:pb-16 px-5 sm:px-8 border-b border-[#DCDAD0]">
+      <section className="pt-10 pb-12 md:pt-14 md:pb-16 px-5 sm:px-8 border-b border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Doctors' }]} />
           <SectionHeading

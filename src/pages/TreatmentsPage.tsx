@@ -33,7 +33,7 @@ export function TreatmentsPage() {
         description="Explore dental implants, root canal treatment, cosmetic dentistry, braces and orthodontics, gum treatment, cleaning, fillings, whitening, and extractions."
       />
 
-      <section className="pt-10 pb-12 md:pt-14 md:pb-16 px-5 sm:px-8 border-b border-[#DCDAD0]">
+      <section className="pt-10 pb-12 md:pt-14 md:pb-16 px-5 sm:px-8 border-b border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Treatments' }]} />
           <SectionHeading
@@ -60,7 +60,7 @@ export function TreatmentsPage() {
                   className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 border ${
                     selected
                       ? 'bg-[#123F47] text-white border-[#123F47]'
-                      : 'bg-white text-[#565F5F] border-[#DCDAD0] hover:text-[#123F47] hover:border-[#74B7A9]'
+                      : 'bg-white text-[#526266] border-[#E6ECEF] hover:text-[#123F47] hover:border-[#74B7A9]'
                   }`}
                 >
                   {category}
@@ -73,7 +73,7 @@ export function TreatmentsPage() {
 
       <section className="py-12 md:py-20 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
-          <p className="text-xs text-[#565F5F] mb-6 tabular-nums">
+          <p className="text-xs text-[#526266] mb-6 tabular-nums">
             Showing {filtered.length} {filtered.length === 1 ? 'treatment' : 'treatments'}
             {activeFilter !== 'All' ? ` in ${activeFilter}` : ''}
           </p>

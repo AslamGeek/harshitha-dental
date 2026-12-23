@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import {
@@ -57,7 +58,14 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
   const port = Number(process.env.PORT) || 3000;
 
+  app.disable('x-powered-by');
   app.use(express.json({ limit: '64kb' }));
+
+  // Cache optimized images and static media aggressively across dev and prod.
+  app.use('/assets', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    next();
+  });
 
   app.get('/robots.txt', (_req, res) => {
     const baseUrl = (process.env.APP_URL || 'https://harshithadental.com').replace(/\/$/, '');
@@ -165,8 +173,60 @@ async function startServer() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: false }));
+    const COMPRESSIBLE_EXT = /\.(?:html|js|mjs|css|svg|json|xml|txt)$/i;
+
+    app.use((req, res, next) => {
+      if (
+        req.method !== 'GET' ||
+        !COMPRESSIBLE_EXT.test(req.path || '') ||
+        !/\bgzip\b/.test(String(req.headers['accept-encoding'] || ''))
+      ) {
+        next();
+        return;
+      }
+
+      const filePath = path.join(distDir, req.path === '/' ? 'index.html' : req.path);
+      if (!filePath.startsWith(distDir) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        next();
+        return;
+      }
+
+      const ext = path.extname(filePath).toLowerCase();
+      const mimeMap: Record<string, string> = {
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'application/javascript; charset=utf-8',
+        '.mjs': 'application/javascript; charset=utf-8',
+        '.css': 'text/css; charset=utf-8',
+        '.svg': 'image/svg+xml',
+        '.json': 'application/json; charset=utf-8',
+        '.xml': 'application/xml; charset=utf-8',
+        '.txt': 'text/plain; charset=utf-8',
+      };
+      res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
+      res.setHeader('Content-Encoding', 'gzip');
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.setHeader(
+        'Cache-Control',
+        ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable'
+      );
+      fs.createReadStream(filePath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+    });
+
+    app.use(
+      express.static(distDir, {
+        index: false,
+        maxAge: '1y',
+        immutable: true,
+        setHeaders: (res, servedPath) => {
+          if (servedPath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
+
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

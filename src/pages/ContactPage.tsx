@@ -15,7 +15,7 @@ export function ContactPage() {
         description="Submit an appointment enquiry or call Harshitha Dental Clinic in Proddatur (+91 98494 12200) or Yerraguntla (+91 96527 17597)."
       />
 
-      <section className="pt-10 pb-12 md:pt-14 md:pb-16 px-5 sm:px-8 border-b border-[#DCDAD0]">
+      <section className="pt-10 pb-12 md:pt-14 md:pb-16 px-5 sm:px-8 border-b border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} />
           <SectionHeading
@@ -34,16 +34,16 @@ export function ContactPage() {
           </div>
 
           <aside className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-[#DCDAD0] rounded-lg p-6 sm:p-8 space-y-6">
-              <h2 className="font-display text-xl font-semibold text-[#252C2C]">
+            <div className="bg-white border border-[#E6ECEF] rounded-lg p-6 sm:p-8 space-y-6">
+              <h2 className="font-display text-xl font-semibold text-[#122023]">
                 Direct Branch Numbers
               </h2>
               {CLINIC_CONFIG.locations.map((loc) => (
-                <div key={loc.id} className="pt-4 first:pt-0 border-t first:border-t-0 border-[#ECEAE2]">
+                <div key={loc.id} className="pt-4 first:pt-0 border-t first:border-t-0 border-[#E8EEF1]">
                   <p className="font-display text-base font-semibold text-[#123F47]">
                     {loc.name}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#565F5F]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#526266]">
                     {loc.addressPending
                       ? 'Street address pending confirmation — call desk for directions.'
                       : loc.fullAddress}
@@ -53,7 +53,7 @@ export function ContactPage() {
                       <li key={`${loc.id}-${phone.e164}`}>
                         <a
                           href={buildTelHref(phone.e164)}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-[#123F47] hover:text-[#2C5E54]"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-[#123F47] hover:text-[#176B61]"
                         >
                           <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{phone.display}</span>
@@ -65,16 +65,16 @@ export function ContactPage() {
               ))}
             </div>
 
-            <div className="bg-white border border-[#DCDAD0] rounded-lg p-6 sm:p-8">
-              <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-4">
+            <div className="bg-white border border-[#E6ECEF] rounded-lg p-6 sm:p-8">
+              <h2 className="font-display text-xl font-semibold text-[#122023] mb-4">
                 Working Hours
               </h2>
               <WorkingHours showNote />
             </div>
 
             {!CLINIC_CONFIG.whatsapp.enabled && (
-              <div className="bg-[#ECEAE2]/70 border border-[#DCDAD0] rounded-lg p-5 text-xs leading-relaxed text-[#565F5F]">
-                <p className="font-medium text-[#252C2C] mb-1">WhatsApp Status</p>
+              <div className="bg-[#F6F8F9]/70 border border-[#E6ECEF] rounded-lg p-5 text-xs leading-relaxed text-[#526266]">
+                <p className="font-medium text-[#122023] mb-1">WhatsApp Status</p>
                 <p>{CLINIC_CONFIG.whatsapp.pendingNote}</p>
               </div>
             )}

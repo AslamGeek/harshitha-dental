@@ -64,6 +64,19 @@ export function AppointmentForm() {
   const timeSlots = useMemo(() => getTimeSlotOptionsForDate(preferredDate), [preferredDate]);
 
   useEffect(() => {
+    const branchParam = searchParams.get('branch');
+    if (branchParam === 'proddatur' || branchParam === 'yerraguntla') {
+      setBranch(branchParam);
+    }
+    if (initialTreatment) {
+      setTreatment(initialTreatment);
+    }
+    if (initialMessage) {
+      setMessage(initialMessage);
+    }
+  }, [searchParams, initialTreatment, initialMessage]);
+
+  useEffect(() => {
     if (preferredTime && !timeSlots.includes(preferredTime)) {
       setPreferredTime('');
     }
@@ -150,46 +163,47 @@ export function AppointmentForm() {
     );
     return (
       <div
-        className="bg-white border border-[#DCDAD0] rounded-lg p-7 sm:p-10"
+        id="request-appointment"
+        className="scroll-mt-20 md:scroll-mt-24 bg-white border border-[#E6ECEF] rounded-lg p-7 sm:p-10"
         role="status"
         aria-live="polite"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-[#2C5E54] shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-6 h-6 text-[#176B61] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252C2C]">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#122023]">
               Enquiry Received
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#565F5F]">{result.notice}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#526266]">{result.notice}</p>
           </div>
         </div>
 
-        <dl className="mt-7 divide-y divide-[#ECEAE2] border-t border-b border-[#ECEAE2] text-sm">
+        <dl className="mt-7 divide-y divide-[#E8EEF1] border-t border-b border-[#E8EEF1] text-sm">
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#565F5F]">Reference ID</dt>
+            <dt className="text-[#526266]">Reference ID</dt>
             <dd className="font-medium text-[#123F47] tabular-nums">{result.referenceId}</dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#565F5F]">Patient Name</dt>
-            <dd className="font-medium text-[#252C2C] text-right">{result.patientName}</dd>
+            <dt className="text-[#526266]">Patient Name</dt>
+            <dd className="font-medium text-[#122023] text-right">{result.patientName}</dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#565F5F]">Branch</dt>
-            <dd className="font-medium text-[#252C2C] text-right">{result.branchName}</dd>
+            <dt className="text-[#526266]">Branch</dt>
+            <dd className="font-medium text-[#122023] text-right">{result.branchName}</dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#565F5F]">Reason for Visit</dt>
-            <dd className="font-medium text-[#252C2C] text-right">{result.treatment}</dd>
+            <dt className="text-[#526266]">Reason for Visit</dt>
+            <dd className="font-medium text-[#122023] text-right">{result.treatment}</dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#565F5F]">Requested Date</dt>
-            <dd className="font-medium text-[#252C2C] tabular-nums text-right">
+            <dt className="text-[#526266]">Requested Date</dt>
+            <dd className="font-medium text-[#122023] tabular-nums text-right">
               {result.preferredDate}
             </dd>
           </div>
           <div className="py-3 flex justify-between gap-4">
-            <dt className="text-[#565F5F]">Preferred Session</dt>
-            <dd className="font-medium text-[#252C2C] text-right">{result.preferredTime}</dd>
+            <dt className="text-[#526266]">Preferred Session</dt>
+            <dd className="font-medium text-[#122023] text-right">{result.preferredTime}</dd>
           </div>
         </dl>
 
@@ -203,7 +217,7 @@ export function AppointmentForm() {
           </button>
           <a
             href={buildTelHref(chosenBranch.phones[0].e164)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#123F47] hover:text-[#2C5E54] tabular-nums"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#123F47] hover:text-[#176B61] tabular-nums"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             <span>Need urgent help? Call {chosenBranch.phones[0].display}</span>
@@ -215,15 +229,16 @@ export function AppointmentForm() {
 
   return (
     <form
+      id="request-appointment"
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#DCDAD0] rounded-lg p-6 sm:p-9 space-y-6"
+      className="scroll-mt-20 md:scroll-mt-24 bg-white border border-[#E6ECEF] rounded-lg p-6 sm:p-9 space-y-6"
     >
       <div>
-        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252C2C]">
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#122023]">
           Request an Appointment
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#565F5F]">
+        <p className="mt-2 text-sm leading-relaxed text-[#526266]">
           This form submits an appointment request only. Our clinic team will contact you by phone to confirm slot availability.
         </p>
       </div>
@@ -240,7 +255,7 @@ export function AppointmentForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="patient-name" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+          <label htmlFor="patient-name" className="block text-sm font-medium text-[#122023] mb-1.5">
             Patient name <span className="text-[#8B2C2C]">*</span>
           </label>
           <input
@@ -256,8 +271,8 @@ export function AppointmentForm() {
             aria-invalid={Boolean(errors.patientName)}
             aria-describedby={errors.patientName ? 'patient-name-error' : undefined}
             placeholder="Full name"
-            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#252C2C] placeholder:text-[#8A9292] focus:border-[#123F47] focus:outline-none ${
-              errors.patientName ? 'border-[#9B2C2C]' : 'border-[#DCDAD0]'
+            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#122023] placeholder:text-[#8A9292] focus:border-[#123F47] focus:outline-none ${
+              errors.patientName ? 'border-[#9B2C2C]' : 'border-[#E6ECEF]'
             }`}
           />
           {errors.patientName && (
@@ -268,7 +283,7 @@ export function AppointmentForm() {
         </div>
 
         <div>
-          <label htmlFor="patient-phone" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+          <label htmlFor="patient-phone" className="block text-sm font-medium text-[#122023] mb-1.5">
             Phone number <span className="text-[#8B2C2C]">*</span>
           </label>
           <input
@@ -285,8 +300,8 @@ export function AppointmentForm() {
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'patient-phone-error' : undefined}
             placeholder="+91 98494 00000"
-            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#252C2C] placeholder:text-[#8A9292] tabular-nums focus:border-[#123F47] focus:outline-none ${
-              errors.phone ? 'border-[#9B2C2C]' : 'border-[#DCDAD0]'
+            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#122023] placeholder:text-[#8A9292] tabular-nums focus:border-[#123F47] focus:outline-none ${
+              errors.phone ? 'border-[#9B2C2C]' : 'border-[#E6ECEF]'
             }`}
           />
           {errors.phone && (
@@ -299,7 +314,7 @@ export function AppointmentForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="preferred-branch" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+          <label htmlFor="preferred-branch" className="block text-sm font-medium text-[#122023] mb-1.5">
             Preferred branch <span className="text-[#8B2C2C]">*</span>
           </label>
           <select
@@ -312,8 +327,8 @@ export function AppointmentForm() {
             }}
             aria-invalid={Boolean(errors.branch)}
             aria-describedby={errors.branch ? 'preferred-branch-error' : undefined}
-            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#252C2C] focus:border-[#123F47] focus:outline-none ${
-              errors.branch ? 'border-[#9B2C2C]' : 'border-[#DCDAD0]'
+            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#122023] focus:border-[#123F47] focus:outline-none ${
+              errors.branch ? 'border-[#9B2C2C]' : 'border-[#E6ECEF]'
             }`}
           >
             <option value="">Select branch</option>
@@ -331,7 +346,7 @@ export function AppointmentForm() {
         </div>
 
         <div>
-          <label htmlFor="treatment-select" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+          <label htmlFor="treatment-select" className="block text-sm font-medium text-[#122023] mb-1.5">
             Treatment or reason for visit <span className="text-[#8B2C2C]">*</span>
           </label>
           <select
@@ -344,8 +359,8 @@ export function AppointmentForm() {
             }}
             aria-invalid={Boolean(errors.treatment)}
             aria-describedby={errors.treatment ? 'treatment-select-error' : undefined}
-            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#252C2C] focus:border-[#123F47] focus:outline-none ${
-              errors.treatment ? 'border-[#9B2C2C]' : 'border-[#DCDAD0]'
+            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#122023] focus:border-[#123F47] focus:outline-none ${
+              errors.treatment ? 'border-[#9B2C2C]' : 'border-[#E6ECEF]'
             }`}
           >
             <option value="">Select treatment</option>
@@ -367,7 +382,7 @@ export function AppointmentForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="preferred-date" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+          <label htmlFor="preferred-date" className="block text-sm font-medium text-[#122023] mb-1.5">
             Preferred appointment date <span className="text-[#8B2C2C]">*</span>
           </label>
           <input
@@ -382,8 +397,8 @@ export function AppointmentForm() {
             }}
             aria-invalid={Boolean(errors.preferredDate)}
             aria-describedby={errors.preferredDate ? 'preferred-date-error' : undefined}
-            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#252C2C] tabular-nums focus:border-[#123F47] focus:outline-none ${
-              errors.preferredDate ? 'border-[#9B2C2C]' : 'border-[#DCDAD0]'
+            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#122023] tabular-nums focus:border-[#123F47] focus:outline-none ${
+              errors.preferredDate ? 'border-[#9B2C2C]' : 'border-[#E6ECEF]'
             }`}
           />
           {errors.preferredDate && (
@@ -394,7 +409,7 @@ export function AppointmentForm() {
         </div>
 
         <div>
-          <label htmlFor="preferred-time" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+          <label htmlFor="preferred-time" className="block text-sm font-medium text-[#122023] mb-1.5">
             Preferred time <span className="text-[#8B2C2C]">*</span>
           </label>
           <select
@@ -407,8 +422,8 @@ export function AppointmentForm() {
             }}
             aria-invalid={Boolean(errors.preferredTime)}
             aria-describedby={errors.preferredTime ? 'preferred-time-error' : undefined}
-            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#252C2C] focus:border-[#123F47] focus:outline-none ${
-              errors.preferredTime ? 'border-[#9B2C2C]' : 'border-[#DCDAD0]'
+            className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#122023] focus:border-[#123F47] focus:outline-none ${
+              errors.preferredTime ? 'border-[#9B2C2C]' : 'border-[#E6ECEF]'
             }`}
           >
             <option value="">Select session</option>
@@ -427,7 +442,7 @@ export function AppointmentForm() {
       </div>
 
       <div>
-        <label htmlFor="patient-message" className="block text-sm font-medium text-[#252C2C] mb-1.5">
+        <label htmlFor="patient-message" className="block text-sm font-medium text-[#122023] mb-1.5">
           Optional message
         </label>
         <textarea
@@ -438,7 +453,7 @@ export function AppointmentForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share any symptoms, preferred specialist, or questions before your visit."
-          className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#DCDAD0] bg-white text-[#252C2C] placeholder:text-[#8A9292] focus:border-[#123F47] focus:outline-none resize-y"
+          className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#E6ECEF] bg-white text-[#122023] placeholder:text-[#8A9292] focus:border-[#123F47] focus:outline-none resize-y"
         />
       </div>
 
@@ -450,7 +465,7 @@ export function AppointmentForm() {
         >
           {submitting ? 'Submitting Enquiry…' : 'Send Appointment Enquiry'}
         </button>
-        <p className="text-xs text-[#565F5F]">
+        <p className="text-xs text-[#526266]">
           Sunday visits operate morning session only (09:30 AM – 02:00 PM).
         </p>
       </div>

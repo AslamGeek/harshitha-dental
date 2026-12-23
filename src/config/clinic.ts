@@ -47,8 +47,9 @@ export interface DoctorProfileData {
   shortBio: string;
   focusAreas: string[];
   treatmentSlugs: string[];
-  /** Leave empty until verified studio portraits of each doctor are supplied. */
+  /** Path to optimized portrait or null for monogram fallback. */
   photoUrl: string | null;
+  photoSrcSet?: string;
   photoAlt: string;
 }
 
@@ -76,6 +77,7 @@ export interface TreatmentItem {
   faqs: TreatmentFaq[];
   /** Path to representative editorial image or null for clean typographic presentation. */
   imageUrl: string | null;
+  imageSrcSet?: string;
   imageAlt: string;
   imageCaption: string | null;
   svgMotif: 'fillings' | 'whitening' | 'extractions' | 'cleaning' | null;
@@ -93,6 +95,7 @@ export interface ClinicConfig {
     logoUrl: string | null;
     logoAlt: string;
     heroImageUrl: string;
+    heroImageSrcSet: string;
     heroImageAlt: string;
     heroImageNotice: string;
   };
@@ -143,7 +146,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
       'Multispeciality dental care across Proddatur and Yerraguntla, bringing together four focused clinicians for restorative, orthodontic, cosmetic, gum, and preventive treatments.',
     logoUrl: '/assets/aistudio/website-logo_b28965b1.webp',
     logoAlt: 'Harshitha Dental Clinic – Oral Health for All',
-    heroImageUrl: '/src/assets/images/hero_clinic_interior_1798018573374.jpg',
+    heroImageUrl: '/assets/optimized/hero-960.webp',
+    heroImageSrcSet:
+      '/assets/optimized/hero-640.webp 640w, /assets/optimized/hero-960.webp 960w, /assets/optimized/hero-1200.webp 1200w',
     heroImageAlt:
       'Calm sunlit modern dental consultation suite with warm off-white plaster walls, deep teal seating, and minimalist treatment unit (representative imagery)',
     heroImageNotice:
@@ -179,10 +184,10 @@ export const CLINIC_CONFIG: ClinicConfig = {
       'Supplied figures (4.3/5 across 122 reviews) are pending live verification against the current Google Business Profile before publication. Individual patient reviews will appear here once verified excerpts are provided.',
   },
   whatsapp: {
-    enabled: false,
+    enabled: true,
     branchNumbers: {
-      proddatur: null,
-      yerraguntla: null,
+      proddatur: '919849412200',
+      yerraguntla: '919652717597',
     },
     pendingNote:
       'WhatsApp enquiry links are disabled until the clinic confirms which support numbers are WhatsApp-enabled. Please call our branch desk directly or submit the appointment enquiry form.',
@@ -231,25 +236,30 @@ export const CLINIC_CONFIG: ClinicConfig = {
       shortName: 'Yerraguntla',
       region: 'Andhra Pradesh',
       route: '/locations/yerraguntla',
-      addressLines: null,
-      fullAddress: null,
-      postalCode: null,
-      landmark: null,
-      addressPending: true,
-      addressPendingNote:
-        'The complete street address for the Yerraguntla branch has not yet been supplied for publication. Call our Yerraguntla support desk for exact directions before visiting.',
+      addressLines: [
+        '3/10, Beside Dastagiri Hospital',
+        'Yerraguntla, Valasa Palle',
+        'Andhra Pradesh 516309',
+      ],
+      fullAddress:
+        '3/10, Beside Dastagiri Hospital, Yerraguntla, Valasa Palle, Andhra Pradesh 516309',
+      postalCode: '516309',
+      landmark: 'Beside Dastagiri Hospital, Valasa Palle',
+      addressPending: false,
+      addressPendingNote: null,
       phones: [
         { display: '+91 96527 17597', e164: '+919652717597', label: 'Support Line' },
         { display: '+91 97034 73636', e164: '+919703473636', label: 'Branch Desk' },
       ],
-      directionsUrl: null,
+      directionsUrl:
+        'https://www.google.com/maps/search/?api=1&query=3%2F10%2C+Beside+Dastagiri+Hospital%2C+Yerraguntla%2C+Valasa+Palle%2C+Andhra+Pradesh+516309',
       mapEmbedNote:
-        'Map pin and route link will be activated once the verified Yerraguntla street address is confirmed in central configuration.',
-      seoTitle: 'Harshitha Dental Clinic – Yerraguntla Branch Contact & Hours',
+        'Located beside Dastagiri Hospital in Valasa Palle, Yerraguntla.',
+      seoTitle: 'Harshitha Dental Clinic – Yerraguntla Branch Address & Hours',
       seoDescription:
-        'Contact Harshitha Dental Clinic in Yerraguntla, Andhra Pradesh. Call +91 96527 17597 or +91 97034 73636 for clinic directions and appointments.',
+        'Visit Harshitha Dental Clinic at 3/10, beside Dastagiri Hospital, Yerraguntla, Valasa Palle, Andhra Pradesh 516309. Call +91 96527 17597 for appointments.',
       summary:
-        'Our Yerraguntla clinic location providing accessible consultation and appointment support for patients in and around Yerraguntla.',
+        'Our Yerraguntla clinic location beside Dastagiri Hospital providing accessible consultation and appointment support for patients in and around Yerraguntla.',
     },
   ],
   doctors: [
@@ -274,7 +284,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'tooth-extractions',
         'teeth-cleaning',
       ],
-      photoUrl: '/assets/aistudio/Dr-N._Kiran_Kumar_Reddy_09436fe0.webp',
+      photoUrl: '/assets/optimized/dr-kiran-kumar-reddy-560.webp',
+      photoSrcSet:
+        '/assets/optimized/dr-kiran-kumar-reddy-560.webp 560w, /assets/aistudio/Dr-N._Kiran_Kumar_Reddy_09436fe0.webp 1086w',
       photoAlt: 'Dr. N. Kiran Kumar Reddy, Chief Dental Surgeon at Harshitha Dental Clinic',
     },
     {
@@ -293,7 +305,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'Conservative Cosmetic Planning',
       ],
       treatmentSlugs: ['cosmetic-dentistry', 'teeth-whitening', 'dental-fillings'],
-      photoUrl: '/assets/aistudio/Dr-C.Nikhila_418145f2.webp',
+      photoUrl: '/assets/optimized/dr-c-nikhila-560.webp',
+      photoSrcSet:
+        '/assets/optimized/dr-c-nikhila-560.webp 560w, /assets/aistudio/Dr-C.Nikhila_418145f2.webp 1086w',
       photoAlt: 'Dr. C. Nikhila, Cosmetic Dental Surgeon at Harshitha Dental Clinic',
     },
     {
@@ -312,7 +326,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'Soft-Tissue Care',
       ],
       treatmentSlugs: ['dental-implants', 'gum-treatment', 'teeth-cleaning'],
-      photoUrl: '/assets/aistudio/Dr-S.Benazeer-Begum_3387ac8b.webp',
+      photoUrl: '/assets/optimized/dr-s-benazeer-begum-560.webp',
+      photoSrcSet:
+        '/assets/optimized/dr-s-benazeer-begum-560.webp 560w, /assets/aistudio/Dr-S.Benazeer-Begum_3387ac8b.webp 1086w',
       photoAlt: 'Dr. S. Benazeer Begum, Periodontist and Implantologist at Harshitha Dental Clinic',
     },
     {
@@ -331,7 +347,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
         'Bite Alignment Guidance',
       ],
       treatmentSlugs: ['braces-and-orthodontics'],
-      photoUrl: '/assets/aistudio/Dr.-Tejashwani_1d23380e.webp',
+      photoUrl: '/assets/optimized/dr-tejashwani-560.webp',
+      photoSrcSet:
+        '/assets/optimized/dr-tejashwani-560.webp 560w, /assets/aistudio/Dr.-Tejashwani_1d23380e.webp 1086w',
       photoAlt: 'Dr. Tejashwani, M.D.S. Orthodontist at Harshitha Dental Clinic',
     },
   ],
@@ -398,7 +416,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Not every case is identical. Factors such as uncontrolled medical conditions, smoking habits, and gum health are evaluated during your consultation before deciding on the best replacement option.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_implants_1798018573482.jpg',
+      imageUrl: '/assets/optimized/dental-implants-640.webp',
+      imageSrcSet:
+        '/assets/optimized/dental-implants-640.webp 640w, /assets/optimized/dental-implants-960.webp 960w',
       imageAlt: 'Titanium dental implant fixture and ceramic crown displayed on warm travertine stone',
       imageCaption: 'Representative prosthetic imagery',
       svgMotif: null,
@@ -468,7 +488,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Untreated infection can progress deeper into surrounding tissues and bone, potentially increasing discomfort or limiting options to save the tooth.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_endodontics_1798018580268.jpg',
+      imageUrl: '/assets/optimized/root-canal-treatment-640.webp',
+      imageSrcSet:
+        '/assets/optimized/root-canal-treatment-640.webp 640w, /assets/optimized/root-canal-treatment-960.webp 960w',
       imageAlt: 'Sterilized stainless steel precision dental diagnostic instruments on a matte ceramic tray',
       imageCaption: 'Representative clinical instrument imagery',
       svgMotif: null,
@@ -538,7 +560,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Yes, your consultation outlines the safest sequence—for example, aligning or whitening teeth before finalizing shade-matched restorations.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_cosmetic_1798018571440.jpg',
+      imageUrl: '/assets/optimized/cosmetic-dentistry-640.webp',
+      imageSrcSet:
+        '/assets/optimized/cosmetic-dentistry-640.webp 640w, /assets/optimized/cosmetic-dentistry-960.webp 960w',
       imageAlt: 'Porcelain dental shade guide tabs arranged smoothly on warm woven linen cloth',
       imageCaption: 'Representative shade-matching imagery',
       svgMotif: null,
@@ -608,7 +632,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Teeth naturally tend to drift back without retention support. Consistent retainer wear helps maintain your achieved alignment.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_orthodontics_1798018573816.jpg',
+      imageUrl: '/assets/optimized/braces-and-orthodontics-640.webp',
+      imageSrcSet:
+        '/assets/optimized/braces-and-orthodontics-640.webp 640w, /assets/optimized/braces-and-orthodontics-960.webp 960w',
       imageAlt: 'Clear orthodontic aligner tray next to a matte ceramic case on sandstone surface',
       imageCaption: 'Representative orthodontic appliance imagery',
       svgMotif: null,
@@ -678,7 +704,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Yes. Stabilising gum inflammation creates a healthier environment for restorative procedures and implants.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_preventive_1798018574342.jpg',
+      imageUrl: '/assets/optimized/gum-treatment-640.webp',
+      imageSrcSet:
+        '/assets/optimized/gum-treatment-640.webp 640w, /assets/optimized/gum-treatment-960.webp 960w',
       imageAlt: 'Ceramic rinse cup, fresh sage leaves, and minimalist oral hygiene tools on warm limestone',
       imageCaption: 'Representative preventive & gum care imagery',
       svgMotif: null,
@@ -748,7 +776,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Cleaning removes external deposits and minor surface stains. If you wish to brighten intrinsic tooth shade further, ask about professional whitening options.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_teeth_cleaning_1798022079171.jpg',
+      imageUrl: '/assets/optimized/teeth-cleaning-640.webp',
+      imageSrcSet:
+        '/assets/optimized/teeth-cleaning-640.webp 640w, /assets/optimized/teeth-cleaning-960.webp 960w',
       imageAlt: 'Ultrasonic dental scaler tip, prophylaxis brush, and ceramic rinse dish on pale limestone',
       imageCaption: 'Representative preventive care imagery',
       svgMotif: null,
@@ -813,7 +843,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Composite fillings harden before you leave the chair. If local anaesthesia was used, wait until numbness wears off completely before chewing to avoid biting your cheek.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_dental_fillings_1798022079044.jpg',
+      imageUrl: '/assets/optimized/dental-fillings-640.webp',
+      imageSrcSet:
+        '/assets/optimized/dental-fillings-640.webp 640w, /assets/optimized/dental-fillings-960.webp 960w',
       imageAlt: 'Tooth-coloured composite dental resin syringes, sculpting instruments, and ceramic crown on travertine',
       imageCaption: 'Representative restorative care imagery',
       svgMotif: null,
@@ -876,7 +908,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'Brief sensitivity to cold can occur for some patients and generally settles shortly after treatment. Your clinician adjusts timing and aftercare accordingly.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_teeth_whitening_1798022079996.jpg',
+      imageUrl: '/assets/optimized/teeth-whitening-640.webp',
+      imageSrcSet:
+        '/assets/optimized/teeth-whitening-640.webp 640w, /assets/optimized/teeth-whitening-960.webp 960w',
       imageAlt: 'Pearlescent dental shade samples beside frosted whitening applicator on alabaster marble',
       imageCaption: 'Representative teeth whitening imagery',
       svgMotif: null,
@@ -940,7 +974,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
             'For wisdom teeth, replacement is not needed. For other missing teeth, your dentist can discuss implants, bridges, or partial dentures once healed.',
         },
       ],
-      imageUrl: '/src/assets/images/treatment_tooth_extractions_1798022080303.jpg',
+      imageUrl: '/assets/optimized/tooth-extractions-640.webp',
+      imageSrcSet:
+        '/assets/optimized/tooth-extractions-640.webp 640w, /assets/optimized/tooth-extractions-960.webp 960w',
       imageAlt: 'Sterile brushed stainless steel oral surgery forceps and elevators on cream linen clinical tray',
       imageCaption: 'Representative clinical instrument imagery',
       svgMotif: null,

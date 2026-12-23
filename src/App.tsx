@@ -1,39 +1,65 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { DoctorsPage } from './pages/DoctorsPage';
-import { TreatmentsPage } from './pages/TreatmentsPage';
-import { TreatmentDetailPage } from './pages/TreatmentDetailPage';
-import { LocationsPage } from './pages/LocationsPage';
-import { LocationDetailPage } from './pages/LocationDetailPage';
-import { ContactPage } from './pages/ContactPage';
-import { PrivacyPage } from './pages/PrivacyPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const DoctorsPage = lazy(() =>
+  import('./pages/DoctorsPage').then((m) => ({ default: m.DoctorsPage }))
+);
+const TreatmentsPage = lazy(() =>
+  import('./pages/TreatmentsPage').then((m) => ({ default: m.TreatmentsPage }))
+);
+const TreatmentDetailPage = lazy(() =>
+  import('./pages/TreatmentDetailPage').then((m) => ({ default: m.TreatmentDetailPage }))
+);
+const LocationsPage = lazy(() =>
+  import('./pages/LocationsPage').then((m) => ({ default: m.LocationsPage }))
+);
+const LocationDetailPage = lazy(() =>
+  import('./pages/LocationDetailPage').then((m) => ({ default: m.LocationDetailPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+function RouteFallback() {
+  return <div className="min-h-[60vh] bg-white" aria-busy="true" />;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/doctors" element={<DoctorsPage />} />
-          <Route path="/treatments" element={<TreatmentsPage />} />
-          <Route path="/treatments/:slug" element={<TreatmentDetailPage />} />
-          <Route path="/locations" element={<LocationsPage />} />
-          <Route
-            path="/locations/proddatur"
-            element={<LocationDetailPage branchId="proddatur" />}
-          />
-          <Route
-            path="/locations/yerraguntla"
-            element={<LocationDetailPage branchId="yerraguntla" />}
-          />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/doctors" element={<DoctorsPage />} />
+            <Route path="/treatments" element={<TreatmentsPage />} />
+            <Route path="/treatments/:slug" element={<TreatmentDetailPage />} />
+            <Route path="/locations" element={<LocationsPage />} />
+            <Route
+              path="/locations/proddatur"
+              element={<LocationDetailPage branchId="proddatur" />}
+            />
+            <Route
+              path="/locations/yerraguntla"
+              element={<LocationDetailPage branchId="yerraguntla" />}
+            />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </BrowserRouter>
   );

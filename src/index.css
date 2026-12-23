@@ -4,13 +4,14 @@
   --color-teal-deep: #123F47;
   --color-teal-darker: #0D2F35;
   --color-sage: #74B7A9;
-  --color-sage-ink: #2C5E54;
-  --color-sage-soft: #E5EFEA;
-  --color-warm-canvas: #F5F4EF;
-  --color-warm-surface: #ECEAE2;
-  --color-warm-line: #DCDAD0;
-  --color-charcoal: #252C2C;
-  --color-charcoal-muted: #565F5F;
+  --color-sage-ink: #176B61;
+  --color-sage-soft: #EBF5F3;
+  --color-canvas: #FFFFFF;
+  --color-surface: #F6F8F9;
+  --color-line: #E6ECEF;
+  --color-line-soft: #E8EEF1;
+  --color-charcoal: #122023;
+  --color-charcoal-muted: #526266;
 
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -19,7 +20,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-warm-canvas);
+    background-color: var(--color-canvas);
     color: var(--color-charcoal);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;

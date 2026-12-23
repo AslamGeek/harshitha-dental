@@ -23,7 +23,7 @@ export function SectionHeading({
       {kicker && (
         <p
           className={`text-xs font-medium tracking-[0.08em] uppercase mb-3 ${
-            invert ? 'text-[#A9D5CB]' : 'text-[#2C5E54]'
+            invert ? 'text-[#A9D5CB]' : 'text-[#176B61]'
           }`}
         >
           {kicker}
@@ -34,14 +34,14 @@ export function SectionHeading({
           headingLevel === 'h1'
             ? 'text-[clamp(2.15rem,4vw,3.5rem)]'
             : 'text-[clamp(1.75rem,3vw,2.5rem)]'
-        } ${invert ? 'text-white' : 'text-[#252C2C]'}`}
+        } ${invert ? 'text-white' : 'text-[#122023]'}`}
       >
         {title}
       </HeadingTag>
       {description && (
         <p
           className={`mt-4 text-[15px] md:text-base leading-[1.65] ${
-            invert ? 'text-white/80' : 'text-[#565F5F]'
+            invert ? 'text-white/80' : 'text-[#526266]'
           }`}
         >
           {description}

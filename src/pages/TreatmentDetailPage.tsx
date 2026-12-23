@@ -30,7 +30,7 @@ export function TreatmentDetailPage() {
     <>
       <PageMeta title={treatment.seoTitle} description={treatment.seoDescription} />
 
-      <section className="pt-10 pb-14 md:pt-14 md:pb-20 px-5 sm:px-8 border-b border-[#DCDAD0]">
+      <section className="pt-10 pb-14 md:pt-14 md:pb-20 px-5 sm:px-8 border-b border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs
             items={[
@@ -42,18 +42,18 @@ export function TreatmentDetailPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-medium tracking-[0.08em] uppercase text-[#2C5E54] mb-3 tabular-nums">
+              <p className="text-xs font-medium tracking-[0.08em] uppercase text-[#176B61] mb-3 tabular-nums">
                 {treatment.index}. {treatment.category}
               </p>
               <h1 className="font-display text-[clamp(2.1rem,3.8vw,3.2rem)] font-semibold tracking-[-0.025em] leading-[1.1] text-[#123F47]">
                 {treatment.name}
               </h1>
-              <p className="mt-5 text-[15px] md:text-[17px] leading-[1.65] text-[#565F5F] max-w-xl">
+              <p className="mt-5 text-[15px] md:text-[17px] leading-[1.65] text-[#526266] max-w-xl">
                 {treatment.overview}
               </p>
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <Link
-                  to={`/contact?treatment=${encodeURIComponent(treatment.slug)}`}
+                  to={`/contact?treatment=${encodeURIComponent(treatment.slug)}#request-appointment`}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#123F47] hover:bg-[#0D2F35] rounded-md transition-colors whitespace-nowrap"
                 >
                   <span>Enquire for {treatment.shortName}</span>
@@ -61,7 +61,7 @@ export function TreatmentDetailPage() {
                 </Link>
                 <Link
                   to="/doctors"
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#123F47] border border-[#DCDAD0] hover:border-[#123F47] rounded-md transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#123F47] border border-[#E6ECEF] hover:border-[#123F47] rounded-md transition-colors whitespace-nowrap"
                 >
                   Meet Our Specialists
                 </Link>
@@ -70,9 +70,16 @@ export function TreatmentDetailPage() {
 
             {treatment.imageUrl && !imgFailed ? (
               <div className="lg:col-span-6 flex flex-col">
-                <div className="aspect-[4/3] lg:h-full rounded-xl overflow-hidden bg-[#ECEAE2] border border-[#DCDAD0]">
+                <div className="aspect-[4/3] lg:h-full rounded-xl overflow-hidden bg-[#F6F8F9] border border-[#E6ECEF]">
                   <img
                     src={treatment.imageUrl}
+                    srcSet={treatment.imageSrcSet}
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    width={960}
+                    height={717}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     alt={treatment.imageAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
@@ -80,7 +87,7 @@ export function TreatmentDetailPage() {
                   />
                 </div>
                 {treatment.imageCaption && (
-                  <p className="mt-2.5 text-[11px] text-[#565F5F]">{treatment.imageCaption}</p>
+                  <p className="mt-2.5 text-[11px] text-[#526266]">{treatment.imageCaption}</p>
                 )}
               </div>
             ) : (
@@ -108,11 +115,11 @@ export function TreatmentDetailPage() {
       {/* What it addresses & Who may need it */}
       <section className="py-16 md:py-20 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
-          <div className="bg-white border border-[#DCDAD0] rounded-lg p-7 sm:p-9">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252C2C]">
+          <div className="bg-white border border-[#E6ECEF] rounded-lg p-7 sm:p-9">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#122023]">
               What the Procedure Addresses
             </h2>
-            <ul className="mt-5 divide-y divide-[#ECEAE2] text-sm sm:text-[15px] leading-[1.6] text-[#565F5F]">
+            <ul className="mt-5 divide-y divide-[#E8EEF1] text-sm sm:text-[15px] leading-[1.6] text-[#526266]">
               {treatment.addresses.map((point) => (
                 <li key={point} className="py-3 first:pt-0 last:pb-0">
                   {point}
@@ -121,11 +128,11 @@ export function TreatmentDetailPage() {
             </ul>
           </div>
 
-          <div className="bg-white border border-[#DCDAD0] rounded-lg p-7 sm:p-9">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252C2C]">
+          <div className="bg-white border border-[#E6ECEF] rounded-lg p-7 sm:p-9">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#122023]">
               Who May Need a Consultation
             </h2>
-            <ul className="mt-5 divide-y divide-[#ECEAE2] text-sm sm:text-[15px] leading-[1.6] text-[#565F5F]">
+            <ul className="mt-5 divide-y divide-[#E8EEF1] text-sm sm:text-[15px] leading-[1.6] text-[#526266]">
               {treatment.whoMayNeed.map((point) => (
                 <li key={point} className="py-3 first:pt-0 last:pb-0">
                   {point}
@@ -137,29 +144,29 @@ export function TreatmentDetailPage() {
       </section>
 
       {/* General Process */}
-      <section className="py-16 md:py-20 px-5 sm:px-8 bg-[#ECEAE2]/70 border-y border-[#DCDAD0]">
+      <section className="py-16 md:py-20 px-5 sm:px-8 bg-[#F6F8F9]/70 border-y border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#252C2C] mb-10">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#122023] mb-10">
             General Treatment Process
           </h2>
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {treatment.processSteps.map((step, idx) => (
               <li
                 key={step.title}
-                className="bg-white border border-[#DCDAD0] rounded-lg p-6 flex flex-col"
+                className="bg-white border border-[#E6ECEF] rounded-lg p-6 flex flex-col"
               >
-                <span className="text-xs font-medium text-[#2C5E54] tabular-nums mb-3">
+                <span className="text-xs font-medium text-[#176B61] tabular-nums mb-3">
                   Step 0{idx + 1}
                 </span>
-                <h3 className="font-display text-lg font-semibold text-[#252C2C]">
+                <h3 className="font-display text-lg font-semibold text-[#122023]">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-[1.6] text-[#565F5F]">{step.detail}</p>
+                <p className="mt-2.5 text-sm leading-[1.6] text-[#526266]">{step.detail}</p>
               </li>
             ))}
           </ol>
 
-          <p className="mt-8 text-xs leading-relaxed text-[#565F5F] max-w-3xl">
+          <p className="mt-8 text-xs leading-relaxed text-[#526266] max-w-3xl">
             Clinical information note: The steps above provide general patient education and are non-diagnostic. Treatment suitability, timing, and outcomes vary by individual and are determined only after in-person examination.
           </p>
         </div>
@@ -169,23 +176,23 @@ export function TreatmentDetailPage() {
       <section className="py-16 md:py-20 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252C2C] mb-5">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#122023] mb-5">
               Relevant Specialist{specialists.length > 1 ? 's' : ''}
             </h2>
             <div className="space-y-4">
               {specialists.map((doc) => (
                 <div
                   key={doc.id}
-                  className="bg-white border border-[#DCDAD0] rounded-lg p-6"
+                  className="bg-white border border-[#E6ECEF] rounded-lg p-6"
                 >
-                  <p className="text-xs font-medium text-[#2C5E54]">{doc.designation}</p>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-[#252C2C]">
+                  <p className="text-xs font-medium text-[#176B61]">{doc.designation}</p>
+                  <h3 className="mt-1 font-display text-xl font-semibold text-[#122023]">
                     {doc.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#565F5F]">{doc.shortBio}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526266]">{doc.shortBio}</p>
                   <Link
-                    to={`/contact?doctor=${encodeURIComponent(doc.id)}&treatment=${encodeURIComponent(treatment.slug)}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#123F47] hover:text-[#2C5E54]"
+                    to={`/contact?doctor=${encodeURIComponent(doc.id)}&treatment=${encodeURIComponent(treatment.slug)}#request-appointment`}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#123F47] hover:text-[#176B61]"
                   >
                     <span>Request consultation</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -196,10 +203,10 @@ export function TreatmentDetailPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252C2C] mb-5">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#122023] mb-5">
               Frequently Asked Questions
             </h2>
-            <div className="divide-y divide-[#DCDAD0] border-t border-b border-[#DCDAD0]">
+            <div className="divide-y divide-[#E6ECEF] border-t border-b border-[#E6ECEF]">
               {treatment.faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -208,18 +215,18 @@ export function TreatmentDetailPage() {
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-[#252C2C] hover:text-[#123F47]"
+                      className="w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-[#122023] hover:text-[#123F47]"
                     >
                       <span>{faq.question}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#2C5E54] shrink-0 transition-transform duration-200 ${
+                        className={`w-4 h-4 text-[#176B61] shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                     {isOpen && (
-                      <div className="pb-5 pr-8 text-sm leading-[1.65] text-[#565F5F]">
+                      <div className="pb-5 pr-8 text-sm leading-[1.65] text-[#526266]">
                         {faq.answer}
                       </div>
                     )}
@@ -232,9 +239,9 @@ export function TreatmentDetailPage() {
       </section>
 
       {/* Related Treatments */}
-      <section className="py-12 px-5 sm:px-8 border-t border-[#DCDAD0]">
+      <section className="py-12 px-5 sm:px-8 border-t border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-6">
+          <h2 className="font-display text-xl font-semibold text-[#122023] mb-6">
             Explore Other Treatments
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -242,12 +249,12 @@ export function TreatmentDetailPage() {
               <Link
                 key={item.slug}
                 to={`/treatments/${item.slug}`}
-                className="p-5 bg-white border border-[#DCDAD0] rounded-lg hover:border-[#74B7A9] transition-colors flex flex-col justify-between"
+                className="p-5 bg-white border border-[#E6ECEF] rounded-lg hover:border-[#74B7A9] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <p className="text-xs text-[#2C5E54] tabular-nums mb-1">{item.index}. {item.category}</p>
-                  <p className="font-display text-lg font-semibold text-[#252C2C]">{item.name}</p>
-                  <p className="mt-2 text-sm text-[#565F5F] leading-relaxed">{item.summary}</p>
+                  <p className="text-xs text-[#176B61] tabular-nums mb-1">{item.index}. {item.category}</p>
+                  <p className="font-display text-lg font-semibold text-[#122023]">{item.name}</p>
+                  <p className="mt-2 text-sm text-[#526266] leading-relaxed">{item.summary}</p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#123F47]">
                   <span>Learn more</span>

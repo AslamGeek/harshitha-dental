@@ -13,7 +13,7 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-2 text-xs text-[#565F5F]">
+      <ol className="flex flex-wrap items-center gap-2 text-xs text-[#526266]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
@@ -26,7 +26,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                   {item.label}
                 </Link>
               ) : (
-                <span className={isLast ? 'text-[#252C2C] font-medium' : ''} aria-current={isLast ? 'page' : undefined}>
+                <span className={isLast ? 'text-[#122023] font-medium' : ''} aria-current={isLast ? 'page' : undefined}>
                   {item.label}
                 </span>
               )}

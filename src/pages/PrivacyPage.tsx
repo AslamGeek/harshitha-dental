@@ -21,9 +21,9 @@ export function PrivacyPage() {
             description={`Last updated for ${CLINIC_CONFIG.brand.fullLegalName} website redesign.`}
           />
 
-          <div className="mt-10 space-y-8 text-[15px] leading-[1.7] text-[#565F5F]">
+          <div className="mt-10 space-y-8 text-[15px] leading-[1.7] text-[#526266]">
             <section>
-              <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-2">
+              <h2 className="font-display text-xl font-semibold text-[#122023] mb-2">
                 1. Information You Provide
               </h2>
               <p>
@@ -32,7 +32,7 @@ export function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-2">
+              <h2 className="font-display text-xl font-semibold text-[#122023] mb-2">
                 2. How Enquiries Are Used
               </h2>
               <p>
@@ -41,7 +41,7 @@ export function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-2">
+              <h2 className="font-display text-xl font-semibold text-[#122023] mb-2">
                 3. External Links &amp; Directions
               </h2>
               <p>
@@ -50,7 +50,7 @@ export function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-2">
+              <h2 className="font-display text-xl font-semibold text-[#122023] mb-2">
                 4. Medical Information Notice
               </h2>
               <p>

@@ -18,7 +18,9 @@ export function ContactCTA({
   if (branchId) params.set('branch', branchId);
   if (treatmentName) params.set('treatment', treatmentName);
   const query = params.toString();
-  const appointmentHref = query ? `/contact?${query}` : '/contact';
+  const appointmentHref = query
+    ? `/contact?${query}#request-appointment`
+    : '/contact#request-appointment';
 
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8">
@@ -39,7 +41,7 @@ export function ContactCTA({
           <div className="mt-8 md:mt-0 flex flex-col sm:flex-row gap-3.5 shrink-0">
             <Link
               to={appointmentHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#123F47] bg-white hover:bg-[#ECEAE2] rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#123F47] bg-white hover:bg-[#F6F8F9] rounded-md transition-colors whitespace-nowrap"
             >
               <span>Book an Appointment</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

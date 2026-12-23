@@ -18,7 +18,7 @@ export function AboutPage() {
         description="Learn about the patient-focused philosophy, multispeciality dental team, treatments, and clinic locations of Harshitha Dental Clinic."
       />
 
-      <section className="pt-10 pb-14 md:pt-14 md:pb-20 px-5 sm:px-8 border-b border-[#DCDAD0]">
+      <section className="pt-10 pb-14 md:pt-14 md:pb-20 px-5 sm:px-8 border-b border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
 
@@ -30,13 +30,13 @@ export function AboutPage() {
                 title="Thoughtful, Multispeciality Dental Care Built Around Clarity"
                 description="Harshitha Dental Clinic brings four focused clinicians together across Proddatur and Yerraguntla so patients receive attentive diagnosis, honest options, and coordinated care."
               />
-              <p className="mt-5 text-[15px] leading-[1.7] text-[#565F5F] max-w-xl">
+              <p className="mt-5 text-[15px] leading-[1.7] text-[#526266] max-w-xl">
                 Visiting a dentist should never feel rushed or confusing. Whether you are coming in for a routine cleaning, tooth pain relief, gum evaluation, braces consultation, or long-term tooth replacement, our consultations focus on explaining what we observe in plain language before recommending any procedure.
               </p>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] lg:h-full rounded-xl overflow-hidden bg-[#ECEAE2] border border-[#DCDAD0]">
+              <div className="aspect-[4/3] lg:h-full rounded-xl overflow-hidden bg-[#F6F8F9] border border-[#E6ECEF]">
                 {!imgFailed ? (
                   <img
                     src={CLINIC_CONFIG.brand.heroImageUrl}
@@ -51,7 +51,7 @@ export function AboutPage() {
                   </div>
                 )}
               </div>
-              <p className="mt-2.5 text-[11px] text-[#565F5F]">
+              <p className="mt-2.5 text-[11px] text-[#526266]">
                 {CLINIC_CONFIG.brand.heroImageNotice}
               </p>
             </div>
@@ -70,16 +70,16 @@ export function AboutPage() {
               />
             </div>
 
-            <div className="lg:col-span-7 divide-y divide-[#DCDAD0] border-t border-b border-[#DCDAD0]">
+            <div className="lg:col-span-7 divide-y divide-[#E6ECEF] border-t border-b border-[#E6ECEF]">
               {CLINIC_CONFIG.reasonsToChoose.map((reason) => (
                 <div key={reason.index} className="py-6">
-                  <p className="text-xs font-medium text-[#2C5E54] tabular-nums mb-1.5">
+                  <p className="text-xs font-medium text-[#176B61] tabular-nums mb-1.5">
                     Principle {reason.index}
                   </p>
-                  <h2 className="font-display text-lg font-semibold text-[#252C2C]">
+                  <h2 className="font-display text-lg font-semibold text-[#122023]">
                     {reason.title}
                   </h2>
-                  <p className="mt-2 text-sm sm:text-[15px] leading-[1.65] text-[#565F5F]">
+                  <p className="mt-2 text-sm sm:text-[15px] leading-[1.65] text-[#526266]">
                     {reason.description}
                   </p>
                 </div>
@@ -89,13 +89,13 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 px-5 sm:px-8 bg-[#ECEAE2]/70 border-y border-[#DCDAD0]">
+      <section className="py-16 md:py-20 px-5 sm:px-8 bg-[#F6F8F9]/70 border-y border-[#E6ECEF]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#252C2C]">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#122023]">
               Coordinated Team &amp; Available Services
             </h2>
-            <p className="mt-3 text-[15px] leading-[1.65] text-[#565F5F] max-w-2xl">
+            <p className="mt-3 text-[15px] leading-[1.65] text-[#526266] max-w-2xl">
               Our clinic covers routine preventive visits, restorative procedures, surgical extractions, gum care, dental implants, cosmetic refinements, and orthodontic alignment.
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
@@ -103,21 +103,21 @@ export function AboutPage() {
                 <Link
                   key={t.slug}
                   to={`/treatments/${t.slug}`}
-                  className="py-2 border-b border-[#DCDAD0] flex items-center justify-between text-[#252C2C] hover:text-[#123F47]"
+                  className="py-2 border-b border-[#E6ECEF] flex items-center justify-between text-[#122023] hover:text-[#123F47]"
                 >
                   <span>{t.name}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#2C5E54]" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#176B61]" aria-hidden="true" />
                 </Link>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-[#DCDAD0] rounded-lg p-6 sm:p-8">
-            <h2 className="font-display text-xl font-semibold text-[#252C2C] mb-4">
+          <div className="lg:col-span-5 bg-white border border-[#E6ECEF] rounded-lg p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold text-[#122023] mb-4">
               Clinic Operating Hours
             </h2>
             <WorkingHours showNote />
-            <div className="mt-6 pt-5 border-t border-[#ECEAE2] flex flex-wrap gap-4">
+            <div className="mt-6 pt-5 border-t border-[#E8EEF1] flex flex-wrap gap-4">
               <Link
                 to="/doctors"
                 className="text-sm font-medium text-[#123F47] underline underline-offset-4 decoration-[#74B7A9]"
