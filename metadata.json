@@ -1,0 +1,6 @@
+{
+  "name": "Harshitha Dental Clinic",
+  "description": "Multispeciality dental care in Proddatur and Yerraguntla, Andhra Pradesh. Meet our four dental specialists, explore treatments, and request an appointment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
